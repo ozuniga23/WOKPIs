@@ -134,7 +134,7 @@ function chart(data,site,type,months,top) {
   out += label(48,top+329,'In the 12 months shown',20,MUTED);
 
   rows.forEach(function(row,i) {
-    if (row.reporting_status === 'Still in progress') out += ("<rect data-provisional-month=\""+(row.month)+"\" x=\""+(num(left+i*step-step/2))+"\" y=\""+(graphTop-35)+"\" width=\""+(step)+"\" height=\""+(height+51)+"\" fill=\"#eee1c3\"><title>"+(esc(MONTHS[Number(row.month.slice(5))-1]+' · Still in progress — numbers can change'))+"</title></rect>");
+    if (row.reporting_status === 'Still in progress') out += ("<rect data-provisional-month=\""+(row.month)+"\" x=\""+(num(left+i*step-step/2))+"\" y=\""+(graphTop-35)+"\" width=\""+(step)+"\" height=\""+(height+51)+"\" fill=\"#FFF1A3\"><title>"+(esc(MONTHS[Number(row.month.slice(5))-1]+' · Still in progress — numbers can change'))+"</title></rect>");
   });
   for (var pi=0;pi<3;pi+=1) { var pct=[0,0.5,1][pi];
     var y = base-pct*height;
@@ -178,7 +178,7 @@ function createdTrend(rows,type,top,left,right,step,currentMonth) {
   out+=label(left-step/2,top+224,type+' jobs created',22,INK,'start','font-weight="600"');
   out+=label(right+step/2,top+224,'Current month is still growing',20,MUTED,'end');
   rows.forEach(function(row,i) {
-    if(row.month===currentMonth) out+=("<rect data-count-provisional-month=\""+(row.month)+"\" x=\""+(num(left+i*step-step/2))+"\" y=\""+(graphTop-35)+"\" width=\""+(step)+"\" height=\""+(height+47)+"\" fill=\"#eee1c3\"><title>Current month is not finished; more jobs can be created.</title></rect>");
+    if(row.month===currentMonth) out+=("<rect data-count-provisional-month=\""+(row.month)+"\" x=\""+(num(left+i*step-step/2))+"\" y=\""+(graphTop-35)+"\" width=\""+(step)+"\" height=\""+(height+47)+"\" fill=\"#FFF1A3\"><title>Current month is not finished; more jobs can be created.</title></rect>");
   });
   for(var ki=0;ki<2;ki+=1) { var count=[0,ceiling][ki];
     var y=base-count/ceiling*height;
@@ -210,14 +210,14 @@ function renderSvg(data,site) {
   sites.forEach(function(entry) { var value=entry[0],text=entry[1],url=entry[2]; svg+=("<option value=\""+(url)+"\""+(value === site ? ' selected="selected"':'')+">"+(text)+"</option>"); });
   svg+='</select></div></foreignObject>';
   svg+=label(900,145,'Selected maintenance crew · Rolling 12 months',21,MUTED,'middle');
-  svg+='<rect x="1490" y="125" width="24" height="24" fill="#eee1c3"/>';
+  svg+='<rect x="1490" y="125" width="24" height="24" fill="#FFF1A3"/>';
   svg+=label(1526,145,'Still in progress',23);
   svg+=chart(data,site,'Non-PM',months,188);
   svg+='<line x1="48" y1="581" x2="1872" y2="581" stroke="#201e1d" stroke-width="2"/>';
   svg+=chart(data,site,'PM',months,612);
   svg+='<line x1="48" y1="1001" x2="1872" y2="1001" stroke="#201e1d" stroke-width="2"/>';
-  svg+=label(48,1031,'PM deadlines follow the service interval. Non-PM work can have an extended deadline. PMs without a matching interval are excluded.',20,MUTED);
-  svg+=label(48,1060,'Shaded months can change. Closing a late job clears open work without raising the on-time percentage.',20,MUTED);
+  svg+=label(48,1031,'PM deadlines follow the service interval. A later Fiix date shifts the non-PM window. PMs without a matching interval are excluded.',20,MUTED);
+  svg+=label(48,1060,'Yellow shading marks months still in progress. Closing late work reduces the backlog without raising the on-time percentage.',20,MUTED);
   svg+=label(1872,1031,'Source: Fiix · V2',20,MUTED,'end');
   svg+='</g></svg>';
   return svg;
